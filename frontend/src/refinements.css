@@ -1,0 +1,167 @@
+/* Readable MVP typography and styles for location and evidence panels. */
+body{font-size:16px;line-height:1.6}
+.nav-link,.nav-cta,.footer-links,.footer>p,.btn,.text-link,.filter-btn,.tab,.search-tabs button{font-size:14px}
+.hero h1,.method-hero h1{font-size:clamp(34px,4vw,48px);line-height:1.16;letter-spacing:-1.4px}
+.page-intro h1,.not-found h1{font-size:clamp(32px,3.4vw,38px);line-height:1.2;letter-spacing:-.9px}
+.section-top h2,.section-heading h2,.method-copy h2{font-size:25px;line-height:1.3}
+.panel-title h2,.detail-panel h2,.modal-head h2{font-size:21px}
+.candidate-info h3,.evidence-card h3,.promise-card h3,.legal-card h3,.focus-card h3{font-size:18px;line-height:1.4}
+.candidate-info p,.candidate-role,.hero-desc,.page-intro p,.section-heading p,.summary-panel>p,.detail-panel>p,.evidence-card>p,.promise-card>p,.legal-grid dd,.focus-card>p,.method-item p,.comparison-notes p,.upload-note p,.profile-meta,.identity-meta,.identity-role,.result-main p,.result-meta span,.helper,.demo-caption,.section-description{font-size:15px;line-height:1.65}
+.eyebrow{font-size:12px;letter-spacing:1px}.hero-desc{font-size:17px;max-width:590px}
+.category-tile b,.snapshot-row b,.result-main h3,.compare-person b,.compare-cell>p,.focus-source,.status-pill{font-size:14px}
+.category-tile span,.snapshot-row span,.snapshot-footer,.microcopy,.aside-date,.aside-label,.helper,.breadcrumb,.form-error,.result-head span,.result-record small,.promise-footer>span,.promise-footer button,.evidence-footer>span,.evidence-footer button,.source-modal-content small,.prototype-label,.classification,.focus-kind,.legal-grid dt,.focus-source>span,.demo-caption{font-size:13px}
+.search-wrap input,.research-search input,.region-field select{font-size:15px}
+.status-pill{padding:5px 9px}.result-card{padding:18px}.evidence-card,.promise-card{padding:20px}
+.source-modal-content>p,.source-modal-content dl>div{font-size:15px;line-height:1.65}
+.demo-banner{display:flex;align-items:flex-start;gap:11px;margin:0 0 22px;padding:14px 16px;border:1px solid #e4e8d8;background:#f8f8ef;border-radius:7px;color:#6d7058;font-size:14px;line-height:1.55}
+.demo-banner svg{flex:0 0 auto;margin-top:2px}
+.hero-search-group{display:grid;grid-template-columns:minmax(200px,1fr) minmax(190px,.7fr) auto;gap:10px;margin-top:24px;align-items:end}
+.hero-search-group .search-wrap{height:49px}
+.region-field{display:flex;flex-direction:column;gap:5px;min-width:0;color:#52655d;font-size:13px;font-weight:650}
+.region-field select{height:49px;padding:0 11px;border:1px solid #dbe3df;border-radius:6px;color:#344a43;background:white;min-width:0}
+.region-field span{line-height:1.3}.hero-search-group>.btn{height:49px}
+.search-tabs button{padding:14px 17px}.research-search{height:auto;min-height:58px;padding:8px 8px 8px 15px;gap:12px}
+.research-search .region-field{width:205px}.research-search .region-field select{height:40px;font-size:14px}.research-search>.btn{height:43px}.research-search>input{flex:1}
+.result-head b{font-size:15px}.candidate-header h1{font-size:34px}.tab{font-size:14px;padding:15px 13px}
+.coverage-list>button{padding:10px 0}.coverage-list>button>span:first-child{font-size:15px}.summary-panel>p{line-height:1.8}
+.legal-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}.legal-heading h3{margin:0}
+.legal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px;margin:14px 0}
+.legal-grid>div{padding:10px 0;border-top:1px solid #edf0ed}.legal-grid dt{color:#7b8982;margin-bottom:3px}.legal-grid dd{margin:0;color:#44564f}
+.section-description{color:#73817a;margin:0 0 14px;max-width:850px}.legal-card,.focus-card{margin-bottom:10px}
+.focus-top{display:flex;align-items:center;justify-content:space-between;gap:12px}.focus-top h3{margin:0}
+.focus-kind{color:#4a7565;background:#eff5f1;border-radius:4px;padding:4px 8px;font-weight:650}
+.focus-card>p{margin:12px 0;color:#62726b}.focus-source{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:9px;border-top:1px solid #edf0ed;color:#78867f}
+.issue-options{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 16px}.issue-options span{padding:6px 9px;border-radius:4px;background:#eef4f0;border:1px solid #e1eae3;color:#557367;font-size:13px}
+.compact-empty{padding:24px 16px;margin:8px 0}.compact-empty h3{font-size:17px}.compact-empty p{font-size:14px;line-height:1.6}
+.prototype-label{padding:5px 8px;border-radius:4px;background:#f7f3e8;color:#8e805e}
+.compare-cell>p{margin:0;font-size:14px;line-height:1.7;color:#66756f}.compare-label{font-size:13px;line-height:1.45}
+.compare-person span,.add-person b,.add-person small{font-size:13px}.method-nav .method-item{border:0;padding:8px 0}.method-nav .method-item p{font-size:15px}
+.method-content h2{font:650 25px Manrope,sans-serif;color:#304045;margin:22px 0 8px}.method-copy .method-item{padding:16px 0}.method-copy .method-item b{font-size:16px;color:#43554e}
+.candidate-card .candidate-role{font-size:14px}.search-wrap input,.region-field select,.research-search input{min-height:40px}
+@media(max-width:900px){.hero-search-group{grid-template-columns:1fr 1fr}.hero-search-group .search-wrap{grid-column:1/-1}.research-search{flex-wrap:wrap}.research-search .region-field{width:100%}.research-search>.btn{width:100%}}
+@media(max-width:650px){.hero h1,.method-hero h1{font-size:36px}.page-intro h1,.not-found h1{font-size:31px}.section-top h2,.section-heading h2,.method-copy h2{font-size:22px}.hero-desc,.page-intro p,.section-heading p,.summary-panel>p,.detail-panel>p,.evidence-card>p,.promise-card>p,.legal-grid dd,.focus-card>p,.method-item p,.comparison-notes p,.upload-note p,.result-main p,.identity-meta,.identity-role{font-size:15px}.hero-search-group{grid-template-columns:1fr}.hero-search-group .search-wrap{grid-column:auto}.hero-search-group>.btn{width:100%}.region-field select{width:100%}.research-search{gap:8px}.research-search .region-field{width:100%}.research-search>.btn{width:100%}.candidate-header h1{font-size:27px}.legal-grid{grid-template-columns:1fr}.focus-source{align-items:flex-start;flex-direction:column}.tab-mobile select{font-size:15px}.btn,.text-link,.search-tabs button,.nav-link,.nav-cta{font-size:14px}.result-meta span{font-size:13px}}
+
+.nav-actions{display:flex;align-items:center;gap:12px}
+.language-control{display:flex;align-items:center;gap:6px;color:#5d7068;font-size:13px;font-weight:600}
+.language-control select{height:38px;min-width:92px;padding:0 9px;border:1px solid #d7e2db;border-radius:6px;background:#fff;color:#334a42;font-size:14px}
+.photo-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.upload-file-info{flex:1;min-width:0}
+.upload-file-info>h3{overflow-wrap:anywhere}
+.upload-success{display:flex;align-items:center;gap:8px;color:#35745e;background:#eef6f0;border:1px solid #dcebe1;border-radius:6px;padding:10px 12px;font-size:14px}
+.legal-empty h3{font-size:19px;color:#344744;margin:0 0 8px}
+.legal-empty>p{font-size:15px;line-height:1.65;color:#718079}
+.legal-statuses{display:flex;flex-direction:column;gap:6px;padding-top:10px;border-top:1px solid #edf0ed;color:#586b62;font-size:14px}
+.legal-statuses>span{line-height:1.7;color:#75827b}
+.issue-options span{font-size:14px}
+.compare-limit{align-self:center;max-width:150px;color:#876c4b;font-size:14px;line-height:1.4}
+.header-actions .btn:disabled{opacity:.58;cursor:not-allowed}
+.app[dir="rtl"]{text-align:right;font-family:'Noto Naskh Arabic','Noto Nastaliq Urdu','Segoe UI',sans-serif;line-height:1.85}
+.app[dir="rtl"] .nav-inner,.app[dir="rtl"] .nav-links,.app[dir="rtl"] .nav-actions,.app[dir="rtl"] .hero-search-group,.app[dir="rtl"] .section-heading,.app[dir="rtl"] .candidate-header,.app[dir="rtl"] .candidate-identity,.app[dir="rtl"] .profile-meta,.app[dir="rtl"] .identity-meta,.app[dir="rtl"] .focus-source,.app[dir="rtl"] .breadcrumb{direction:rtl}
+.app[dir="rtl"] .nav-links{margin-left:0;margin-right:50px}
+.app[dir="rtl"] .breadcrumb svg,.app[dir="rtl"] .tile-arrow,.app[dir="rtl"] .round-arrow svg{transform:scaleX(-1)}
+.app[dir="rtl"] input,.app[dir="rtl"] textarea,.app[dir="rtl"] select{direction:rtl;text-align:right}
+.app[dir="rtl"] .search-icon{order:2}.app[dir="rtl"] .search-wrap input{order:1}
+.app[dir="rtl"] .compare-row,.app[dir="rtl"] .compare-head{direction:rtl}
+.app[dir="rtl"] .hero-search-group{direction:rtl}
+.app[dir="rtl"] .status-pill,.app[dir="rtl"] .classification{direction:rtl}
+@media(max-width:900px){.nav-actions{gap:8px}.app[dir="rtl"] .nav-links{margin-right:0}}
+@media(max-width:650px){.nav-actions{gap:6px}.language-control{gap:4px;font-size:12px}.language-control select{min-width:76px;height:36px;font-size:13px}.photo-actions .btn{font-size:13px;padding:0 10px}.legal-empty{padding:16px}.compare-limit{font-size:13px;max-width:100%}.app[dir="rtl"] .nav-inner{direction:rtl}}
+.compare-limit{align-self:center;max-width:150px;color:#876c4b;font-size:14px;line-height:1.4}
+.header-actions .btn:disabled{opacity:.58;cursor:not-allowed}
+@media(max-width:650px){.compare-limit{font-size:13px;max-width:100%;}}
+
+/* Live research report: readable evidence cards and clear response states. */
+.research-transparency-note,.research-progress,.research-success-message,.research-empty-state,.research-state,.upload-note{display:flex;align-items:flex-start;gap:11px;border:1px solid #dfe9e1;background:#f4f8f4;color:#46675b;border-radius:7px;padding:14px 16px;margin:16px 0;font-size:15px;line-height:1.65}
+.research-transparency-note svg,.research-progress svg,.research-success-message svg,.research-empty-state svg,.research-state svg,.upload-note svg{flex:0 0 auto;margin-top:3px}
+.research-search{height:auto;min-height:60px;flex-wrap:wrap;padding:10px;gap:12px}
+.research-search input{min-width:180px;flex:1}
+.research-search .region-field{min-width:220px}
+.research-search .btn{min-height:44px}
+.research-search .btn:disabled{opacity:.6;cursor:wait}
+.form-error{display:flex;align-items:center;gap:8px;color:#923f3f;background:#fff4f2;border:1px solid #f0d8d3;padding:11px 13px;border-radius:6px;font-size:15px;line-height:1.55}
+.research-progress{align-items:center;background:#f4f8fb;color:#365c75}
+.research-spinner{width:18px;height:18px;flex:0 0 auto;border:2px solid #bdd1dc;border-top-color:#39776b;border-radius:50%;animation:research-spin .8s linear infinite}
+@keyframes research-spin{to{transform:rotate(360deg)}}
+.research-success-message{background:#f0f7f1;color:#35664f}
+.research-empty-state{background:#faf8f1;color:#745f35}
+.research-transparency-note{margin-top:20px}
+.candidate-research-report{margin:28px 0 50px;padding:clamp(20px,3vw,32px);border:1px solid #dfe7e1;border-radius:10px;background:#fff;box-shadow:0 8px 28px #263e3210}
+.research-report-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;padding-bottom:22px;border-bottom:1px solid #e6ece7}
+.research-report-heading h2{margin:8px 0 4px;color:#304045;font-size:clamp(26px,3vw,32px);line-height:1.25}
+.research-report-heading p{margin:0;color:#64756d;font-size:15px}
+.research-report-status{display:inline-flex;align-items:center;border:1px solid #cfe3d4;background:#eff7f0;color:#35664f;border-radius:20px;padding:7px 12px;font-size:14px;font-weight:650;white-space:nowrap}
+.research-report-status.is-warning{border-color:#edddbd;background:#fbf6e9;color:#7b6231}
+.research-report-status.is-empty{border-color:#e1e6e2;background:#f5f6f5;color:#66746d}
+.research-state{margin:18px 0 0}
+.research-state-warning{background:#fbf7ed;border-color:#eee1c4;color:#745f35}
+.research-state p,.upload-note p{margin:3px 0 0;color:#66756e}
+.research-sections{margin-top:8px}
+.research-section{padding:22px 0;border-bottom:1px solid #e7ece8}
+.research-section-heading{display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin-bottom:13px}
+.research-section-heading h3{margin:0;color:#344744;font-size:22px;line-height:1.35}
+.research-section-heading>span{color:#718079;font-size:14px}
+.research-empty-value{margin:0;border-left:3px solid #dbe6dd;background:#f7f9f7;padding:12px 14px;color:#66756e;font-size:15px;line-height:1.65}
+.research-claims{display:grid;gap:12px}
+.research-claim-card{padding:17px 18px;border:1px solid #e2e9e3;border-radius:7px;background:#fcfdfc}
+.research-claim-labels{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:9px}
+.research-claim-kind,.research-legal-status,.research-not-verified{display:inline-flex;align-items:center;border-radius:16px;padding:4px 9px;font-size:13px;font-weight:650}
+.research-claim-kind{background:#edf4ef;color:#426b58}
+.research-legal-status{background:#f0f2f1;color:#596b62}
+.research-legal-status.is-allegation{background:#fcf2e7;color:#895a2d}
+.research-not-verified{background:#f5f5f3;color:#72776e;font-weight:500}
+.research-claim-card h4{margin:0 0 5px;color:#344744;font-size:18px;line-height:1.4}
+.research-claim-text{margin:0;color:#394b44;font-size:16px;line-height:1.75;overflow-wrap:anywhere}
+.research-legal-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px;margin:13px 0}
+.research-legal-fields>div{padding:9px 11px;background:#f5f7f5;border-radius:5px}
+.research-legal-fields dt{color:#6c7b73;font-size:13px;font-weight:600}
+.research-legal-fields dd{margin:3px 0 0;color:#344744;font-size:15px;line-height:1.5}
+.research-extra-field{margin:7px 0;color:#53675e;font-size:15px;line-height:1.6}
+.research-claim-source{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:13px;padding-top:11px;border-top:1px solid #e8ede9}
+.research-source-meta{display:grid;gap:3px;min-width:0}
+.research-source-meta b,.research-sources-list li b{color:#405a4e;font-size:15px;line-height:1.45;overflow-wrap:anywhere}
+.research-source-meta span,.research-sources-list li span{color:#718079;font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+.research-claim-source a,.research-sources-list a{display:inline-flex;align-items:center;gap:5px;color:#317264;font-size:14px;font-weight:650;white-space:nowrap}
+.research-no-link{color:#7b847f;font-size:14px}
+.research-sources-list{margin-top:20px;border:1px solid #e0e8e1;border-radius:7px;padding:13px 15px}
+.research-sources-list summary{display:flex;align-items:center;gap:8px;color:#405a4e;font-size:16px;font-weight:650;cursor:pointer}
+.research-sources-list ul{list-style:none;padding:0;margin:11px 0 0}
+.research-sources-list li{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:11px 0;border-top:1px solid #e9eeea}
+.research-sources-list li>div{display:grid;gap:3px;min-width:0}
+.research-limitations{margin-top:16px;padding:14px 16px;background:#f7f8f5;border-radius:6px;color:#596c61;font-size:14px;line-height:1.65}
+.research-limitations ul{margin:6px 0 0;padding-left:20px}
+.research-neutral-note{margin:16px 0 0;color:#718079;font-size:14px;line-height:1.65}
+.upload-note{margin-bottom:0}
+.home-search-error{grid-column:1/-1;color:#923f3f;font-size:14px}
+@media(max-width:650px){.research-search{align-items:stretch}.research-search .region-field{width:100%;min-width:0}.research-search .btn{width:100%}.research-report-heading{flex-direction:column}.research-report-status{white-space:normal}.research-section-heading{align-items:flex-start;flex-direction:column;gap:3px}.research-section-heading h3{font-size:21px}.research-claim-card{padding:14px}.research-claim-source,.research-sources-list li{align-items:flex-start;flex-direction:column}.candidate-research-report{padding:17px}.research-claim-text{font-size:16px}}
+
+/* Final sprint additions: progress steps, report summary, source badges, legal note */
+.category-tile-static:hover{transform:none;border-color:#e2e8e4}
+.research-progress-steps{flex-direction:column;align-items:stretch;gap:10px}
+.research-progress-title{display:flex;align-items:center;gap:10px}
+.research-progress-time{margin-left:auto;font-variant-numeric:tabular-nums;color:#6b8193;font-size:14px}
+.research-progress-steps ol{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:14px}
+.research-progress-steps li{display:flex;align-items:center;gap:8px;color:#8a9aa5}
+.research-progress-steps li svg{margin-top:0}
+.research-progress-steps li.is-active{color:#1f4c6b;font-weight:600}
+.research-progress-steps li.is-done{color:#2f7a5b}
+.spin{animation:votelens-spin 1s linear infinite}
+@keyframes votelens-spin{to{transform:rotate(360deg)}}
+.research-error{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.research-error .text-link{display:inline-flex;align-items:center;gap:5px;background:none;border:0;cursor:pointer;padding:0;color:var(--teal);font-weight:600}
+.research-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}
+.research-summary div{background:#fff;border:1px solid #e1e7e5;border-radius:7px;padding:12px 14px}
+.research-summary dt{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:#738087}
+.research-summary dd{margin:4px 0 0;font-size:20px;font-weight:700;color:#202c31}
+.research-summary div:last-child dd{font-size:14px;font-weight:600}
+.research-jump{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.research-jump a{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border:1px solid #d6e2dc;border-radius:999px;font-size:13px;color:#2d4a44;background:#fff;text-decoration:none}
+.research-jump a:hover{border-color:var(--teal);color:var(--teal)}
+.research-jump a span{background:#eff4f1;border-radius:999px;padding:0 7px;font-size:12px;font-weight:700}
+.research-section{scroll-margin-top:90px}
+.research-source-type{display:inline-flex;align-items:center;gap:4px;margin-left:6px;padding:1px 7px;border-radius:999px;font-size:11px;font-weight:600;vertical-align:middle;background:#eef2f6;color:#4b5e6c}
+.research-source-type.is-official{background:#e4f2ec;color:#176f69}
+.research-source-type.is-unclassified{background:#fbf3e4;color:#8a5a12}
+.research-legal-note{display:flex;gap:8px;align-items:flex-start;margin:0 0 12px;padding:10px 12px;border-radius:7px;background:#fdf6ea;border:1px solid #f0dfbf;color:#7a531a;font-size:14px;line-height:1.55}
+.research-legal-note svg{flex:0 0 auto;margin-top:2px}
+.research-claim-source a{font-weight:600}
+@media(max-width:650px){.research-summary{grid-template-columns:repeat(2,minmax(0,1fr))}}

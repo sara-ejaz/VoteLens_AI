@@ -1,0 +1,30 @@
+# Dependencies and build output
+node_modules/
+dist/
+backend/node_modules/
+backend/coverage/
+
+# Local environment and secrets (keep backend/.env.example tracked)
+.env
+.env.*
+!.env.example
+backend/.env
+backend/.env.*
+!backend/.env.example
+
+# Logs and temporary uploads
+*.log
+npm-debug.log*
+backend/uploads/
+backend/tmp/
+
+# Editor and OS files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local diagnostics and scratch output (live-provider scripts, dev-server logs)
+work/
+outputs/
+*.err
