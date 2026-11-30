@@ -55,9 +55,10 @@ function normalizeClaims(extracted, sources) {
   }))
 }
 
-async function extractRequest(sources, { fetchImpl, provider, timeoutMs, candidateName }) {
-  const prompt = createPrompt(sources, candidateName)
-  const requestBody = JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseMimeType: 'application/json', responseJsonSchema: responseSchema } })
+// Shared Gemini JSON request: one attempt, bounded by timeoutMs, provider errors mapped to safe HttpErrors.
+// logContext must contain only non-sensitive counters (never prompts or keys).
+export async function requestGeminiJson(prompt, schema, { fetchImpl, provider, timeoutMs, logContext = {}, label = 'extraction' }) {
+  const requestBody = JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseMimeType: 'application/json', responseJsonSchema: schema } })
   const payloadBytes = Buffer.byteLength(requestBody)
   const requestStartedAt = Date.now()
   const url = `${provider.apiUrl.replace(/\/$/, '')}/${encodeURIComponent(provider.model)}:generateContent`
@@ -72,47 +73,59 @@ async function extractRequest(sources, { fetchImpl, provider, timeoutMs, candida
     })
 
     if (!response.ok) {
-      console.warn('Gemini returned an error response', { status: response.status, sourceCount: sources.length, payloadBytes })
+      console.warn('Gemini returned an error response', { status: response.status, ...logContext, payloadBytes })
       if (response.status === 429) throw new HttpError(503, 'GEMINI_RATE_LIMITED', 'Gemini rate limit reached. Please try again later.')
       if (response.status === 503) throw new HttpError(503, 'GEMINI_UNAVAILABLE', 'Gemini is temporarily unavailable. Please try again later.')
       if (response.status === 401 || response.status === 403) throw new HttpError(502, 'GEMINI_AUTH_FAILED', 'Gemini rejected the configured credentials.')
-      throw new HttpError(502, 'GEMINI_REQUEST_FAILED', `Gemini extraction failed (HTTP_${response.status}).`)
+      throw new HttpError(502, 'GEMINI_REQUEST_FAILED', `Gemini ${label} failed (HTTP_${response.status}).`)
     }
     const payload = await response.json()
     const raw = payload?.candidates?.[0]?.content?.parts?.map((part) => part.text || '').join('')
-    let extracted
-    try { extracted = JSON.parse(raw) } catch { throw new HttpError(502, 'GEMINI_MALFORMED_RESPONSE', 'Gemini returned an invalid structured response.') }
-    if (!extracted || categories.some((key) => !Array.isArray(extracted[key]))) {
-      throw new HttpError(502, 'GEMINI_MALFORMED_RESPONSE', 'Gemini response did not match the expected research structure.')
-    }
-    console.info('Gemini extraction request completed', { sourceCount: sources.length, payloadBytes, durationMs: Date.now() - requestStartedAt, httpStatus: response.status })
-    return normalizeClaims(extracted, sources)
+    let parsed
+    try { parsed = JSON.parse(raw) } catch { throw new HttpError(502, 'GEMINI_MALFORMED_RESPONSE', 'Gemini returned an invalid structured response.') }
+    console.info(`Gemini ${label} request completed`, { ...logContext, payloadBytes, durationMs: Date.now() - requestStartedAt, httpStatus: response.status })
+    return parsed
   } catch (error) {
     if (error.name === 'AbortError') {
-      console.warn('Gemini extraction request timed out', { sourceCount: sources.length, payloadBytes, timeoutMs, durationMs: Date.now() - requestStartedAt })
-      throw new HttpError(504, 'GEMINI_TIMEOUT', 'Gemini extraction timed out. Please try again.')
+      console.warn(`Gemini ${label} request timed out`, { ...logContext, payloadBytes, timeoutMs, durationMs: Date.now() - requestStartedAt })
+      throw new HttpError(504, 'GEMINI_TIMEOUT', `Gemini ${label} timed out. Please try again.`)
     }
     if (error instanceof HttpError) throw error
     const networkCode = error.cause?.code
-    console.error('Gemini extraction failed', {
+    console.error(`Gemini ${label} failed`, {
       reason: error.name || 'network_or_response_error',
       networkCode: typeof networkCode === 'string' && /^[A-Z0-9_]{1,32}$/.test(networkCode) ? networkCode : undefined,
-      sourceCount: sources.length,
+      ...logContext,
       payloadBytes,
       durationMs: Date.now() - requestStartedAt,
     })
-    throw new HttpError(502, 'GEMINI_UNAVAILABLE', 'Gemini extraction is temporarily unavailable.')
+    throw new HttpError(502, 'GEMINI_UNAVAILABLE', `Gemini ${label} is temporarily unavailable.`)
   } finally {
     clearTimeout(timer)
   }
 }
 
-export async function extractStructuredEvidence(sources, { fetchImpl = fetch, provider = config.aiExtraction, timeoutMs = config.requestTimeoutMs, candidateName = '' } = {}) {
+// Throws a safe HttpError unless Gemini is fully configured.
+export function assertGeminiConfigured(provider = config.aiExtraction) {
   const { status, missing } = assertResearchProvidersConfigured(['structuredExtraction'])
   if (!provider.provider || !provider.apiUrl || !provider.apiKey || !provider.model) {
     throw new HttpError(503, 'RESEARCH_PROVIDER_NOT_CONFIGURED', 'Gemini extraction is not configured.', { missingProviders: missing, providers: status })
   }
   if (provider.provider.toLowerCase() !== 'gemini') throw new HttpError(503, 'UNSUPPORTED_AI_EXTRACTION_PROVIDER', 'AI_EXTRACTION_PROVIDER must be set to gemini.')
+}
+
+async function extractRequest(sources, { fetchImpl, provider, timeoutMs, candidateName }) {
+  const extracted = await requestGeminiJson(createPrompt(sources, candidateName), responseSchema, {
+    fetchImpl, provider, timeoutMs, logContext: { sourceCount: sources.length }, label: 'extraction',
+  })
+  if (!extracted || categories.some((key) => !Array.isArray(extracted[key]))) {
+    throw new HttpError(502, 'GEMINI_MALFORMED_RESPONSE', 'Gemini response did not match the expected research structure.')
+  }
+  return normalizeClaims(extracted, sources)
+}
+
+export async function extractStructuredEvidence(sources, { fetchImpl = fetch, provider = config.aiExtraction, timeoutMs = config.requestTimeoutMs, candidateName = '' } = {}) {
+  assertGeminiConfigured(provider)
   if (!Array.isArray(sources) || sources.length === 0) return notFoundReport()
 
   return extractRequest(sources, { fetchImpl, provider, timeoutMs, candidateName })

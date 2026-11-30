@@ -5,6 +5,7 @@ import { errorHandler } from './middleware/errorHandler.js'
 import { notFound } from './middleware/notFound.js'
 import healthRoutes from './routes/health.routes.js'
 import candidateResearchRoutes from './routes/candidateResearch.routes.js'
+import comparisonRoutes from './routes/comparison.routes.js'
 import legalHistoryRoutes from './routes/legalHistory.routes.js'
 import politicalHistoryRoutes from './routes/politicalHistory.routes.js'
 import politicalFocusRoutes from './routes/politicalFocus.routes.js'
@@ -26,6 +27,7 @@ app.get('/', (_request, response) => response.json({ service: 'votelens-api', he
 app.use(cors({ origin: config.frontendOrigins }))
 app.use(express.json({ limit: '1mb' }))
 app.use('/api', healthRoutes)
+app.use('/api', comparisonRoutes)
 app.use('/api', candidateResearchRoutes)
 app.use('/api', legalHistoryRoutes)
 app.use('/api', politicalHistoryRoutes)

@@ -143,6 +143,7 @@ Never put API keys in `VITE_` variables.
 |---|---|---|
 | `GET` | `/api/health` | Health check: `{ status: "ok" }` |
 | `POST` | `/api/research/candidates` | Body `{ "candidateName": "…", "region": "Punjab" \| null }`. Runs research and returns the full report including `researchId`. Rate limited. |
+| `POST` | `/api/research/compare` | Body `{ "candidateA": { "candidateName": "…", "region": "Punjab" \| null }, "candidateB": { … } }`. Researches both politicians independently with the same pipeline and returns both reports side by side, per-category coverage, possibly-outdated flags, and an AI comparison whose every statement cites findings for both politicians. `region` must be a Pakistan province/territory. The same person twice is rejected (`SAME_CANDIDATE`). If one side fails, the response is `comparisonStatus: "incomplete"` with no AI analysis; if both fail, `502 COMPARISON_RESEARCH_FAILED`. Shares the research rate limit and counts as 2 requests. |
 | `GET` | `/api/research/:researchId` | Fetch a stored report (until it expires) |
 | `GET` | `/api/research/:researchId/legal-history` | Legal-history claims |
 | `GET` | `/api/research/:researchId/political-history` | Political-history claims |
@@ -165,6 +166,8 @@ Errors use a consistent shape: `{ "error": "message", "code": "ERROR_CODE" }`. I
 - Reports live in server memory only. They are lost on restart and are not shared across multiple instances.
 - AI output is in English even when the interface is in Urdu.
 - Research takes roughly 10–25 seconds per request.
+- Comparisons never rank politicians or declare a winner. AI comparison statements must cite findings for both politicians; uncited statements and verdict language are discarded. Categories without findings for both are shown as not compared.
+- Freshness flags rely on source dates, which Tavily often omits; undated claims are labelled "Date unknown · may be outdated". A successful research result is reused by comparisons for the same name and province while it remains in memory (about 15 minutes).
 
 ## Security & privacy
 

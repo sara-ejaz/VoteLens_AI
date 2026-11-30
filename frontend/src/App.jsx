@@ -3,6 +3,7 @@ import {Link, NavLink, Navigate, Route, Routes} from 'react-router-dom'
 import {ArrowRight, BookOpen, Building2, CheckCircle2, FileText, GraduationCap, HeartHandshake, Info, Landmark, Megaphone, Menu, Scale, Search, ShieldCheck, UserRound} from 'lucide-react'
 import {translateDom} from './i18n'
 import SearchPage, {HomeSearchBox} from './LiveSearchPage.jsx'
+import ComparePage from './ComparePage.jsx'
 
 const LanguageContext=createContext({language:'en',setLanguage:()=>{}})
 const notice='AI-extracted claims are linked to retrieved public sources but are not independently verified. Always check the original source.'
@@ -13,7 +14,7 @@ function Navbar(){
   const[open,setOpen]=useState(false);const{language,setLanguage}=useContext(LanguageContext)
   return <header className="topbar"><div className="nav-inner"><Logo/>
     <button className="mobile-menu icon-btn" aria-label="Toggle navigation" aria-expanded={open} onClick={()=>setOpen(!open)}><Menu/></button>
-    <nav className={open?'nav-links open':'nav-links'} aria-label="Main navigation">{[['Home','/'],['Research','/research'],['Methodology','/methodology']].map(([label,path])=><NavLink key={path} to={path} end={path==='/'} onClick={()=>setOpen(false)} className={({isActive})=>isActive?'nav-link active':'nav-link'}>{label}</NavLink>)}</nav>
+    <nav className={open?'nav-links open':'nav-links'} aria-label="Main navigation">{[['Home','/'],['Research','/research'],['Compare','/compare'],['Methodology','/methodology']].map(([label,path])=><NavLink key={path} to={path} end={path==='/'} onClick={()=>setOpen(false)} className={({isActive})=>isActive?'nav-link active':'nav-link'}>{label}</NavLink>)}</nav>
     <div className="nav-actions"><label className="language-control"><span>Language</span><select value={language} aria-label="Language" onChange={e=>setLanguage(e.target.value)}><option value="en">English</option><option value="ur">اردو</option></select></label><Link className="nav-cta" to="/research"><Search size={16}/> Start research <ArrowRight size={15}/></Link></div>
   </div></header>
 }
@@ -33,6 +34,7 @@ function Home(){
       <p className="hero-desc">Search a Pakistani political candidate by name. VoteLens AI retrieves public web sources and organizes what they say into eight categories, with every claim linked to its source.</p>
       <HomeSearchBox/>
       <div className="microcopy"><ShieldCheck size={16}/> AI-extracted claims are source-linked, not independently verified.</div>
+      <Link to="/compare" className="text-link home-compare-link">Compare two politicians side by side <ArrowRight size={15}/></Link>
     </div>
     <div className="hero-aside"><div className="aside-top"><div className="aside-label"><span className="live-dot"/> RESEARCH PRINCIPLES</div><span className="aside-date">BETA</span></div>
       <div className="snapshot-main"><div className="snapshot-icon"><FileText size={22}/></div><div><strong>Sources first.<br/>Context always.</strong><p>Every claim shows where it came from.</p></div></div>
@@ -58,7 +60,8 @@ const methodItems=[
   ['What source linking does not mean','A link shows where a statement came from. It does not prove the statement is true, complete or current. Sources can be outdated, biased or wrong, and the AI can misread or omit context. VoteLens AI is not a fact-checking authority.'],
   ['Legal information','Legal claims use explicit labels: Allegation, Under Investigation, Charged, Pending, Convicted, Acquitted, Dismissed, Appealed, Overturned, or Unable to Verify. A label reflects what one source reported at its publication date, not necessarily the current status. An allegation is not proof of wrongdoing. Check court records before relying on any legal claim.'],
   ['Missing information','"Not found in retrieved sources" means only that the retrieved sources did not mention it. It is not evidence that something did or did not happen.'],
-  ['Neutrality','VoteLens AI does not score, rank or compare candidates, and never recommends how to vote.'],
+  ['Side-by-side comparison','Compare researches each politician independently with the same pipeline, then shows their findings next to each other. An AI summary lists similarities and differences only when it can cite findings for both politicians; uncited statements and verdict language are removed. Categories without evidence for both are marked as not compared, and older or undated findings are flagged as possibly outdated.'],
+  ['Neutrality','VoteLens AI does not score or rank candidates, declares no winner in comparisons, and never recommends how to vote.'],
   ['Privacy','Searches are not tied to accounts. Reports are held in temporary server memory for about 15 minutes and are not stored in a database. Photo-based identification is intentionally not offered.'],
 ]
 
@@ -81,8 +84,8 @@ export default function App(){
       <Route path="/" element={<Home/>}/>
       <Route path="/research" element={<SearchPage/>}/>
       <Route path="/methodology" element={<Methodology/>}/>
-      {/* Former demo-only pages (fictional profiles, comparison) now redirect to live research. */}
-      <Route path="/compare" element={<Navigate to="/research" replace/>}/>
+      <Route path="/compare" element={<ComparePage/>}/>
+      {/* Former demo-only candidate profile pages now redirect to live research. */}
       <Route path="/candidate/*" element={<Navigate to="/research" replace/>}/>
       <Route path="*" element={<NotFound/>}/>
     </Routes><Footer/></div></LanguageContext.Provider>

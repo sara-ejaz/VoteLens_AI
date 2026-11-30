@@ -165,3 +165,79 @@ body{font-size:16px;line-height:1.6}
 .research-legal-note svg{flex:0 0 auto;margin-top:2px}
 .research-claim-source a{font-weight:600}
 @media(max-width:650px){.research-summary{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ---------- Compare politicians (side-by-side) ---------- */
+/* Side accents are deliberately neutral (brand teal / slate blue) and not associated with any party. */
+.cmp-form{margin-top:20px}
+.cmp-inputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.cmp-input-card{display:grid;gap:12px;margin:0;min-width:0;padding:16px 18px 18px;border:1px solid var(--line);border-inline-start:4px solid var(--teal);border-radius:8px;background:var(--paper)}
+.cmp-input-card.is-b{border-inline-start-color:#4a5f8a}
+.cmp-input-card legend{padding:0 6px;color:#344744;font-size:15px;font-weight:700}
+.cmp-input-card:disabled{opacity:.75}
+.cmp-field{display:flex;flex-direction:column;gap:5px;color:#52655d;font-size:13px;font-weight:650}
+.cmp-field input{height:46px;padding:0 12px;border:1px solid #dbe3df;border-radius:6px;font-size:15px;color:var(--ink);background:white;min-width:0}
+.cmp-field input:focus,.cmp-input-card select:focus{outline:2px solid var(--teal);outline-offset:1px}
+.cmp-input-card .region-field select{height:46px}
+.cmp-form-actions{display:flex;align-items:center;flex-wrap:wrap;gap:14px;margin-top:14px}
+.cmp-form-actions .btn{height:47px;gap:8px}
+.cmp-form-actions>span{color:#6c7a73;font-size:14px}
+.home-compare-link{margin-top:12px;font-size:15px}
+.cmp-reasons{margin:6px 0 0;padding-inline-start:18px}
+.cmp-reasons li{margin:2px 0}
+
+.cmp-people{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:20px 0}
+.cmp-person{display:flex;flex-direction:column;align-items:flex-start;gap:7px;min-width:0;padding:16px 18px;border:1px solid var(--line);border-top:4px solid var(--teal);border-radius:8px;background:var(--paper)}
+.cmp-person.is-b{border-top-color:#4a5f8a}
+.cmp-side-label{color:#6c7a73;font-size:12px;font-weight:700;letter-spacing:.8px;text-transform:uppercase}
+.cmp-person h3{margin:0;color:#304045;font-size:22px;line-height:1.3;overflow-wrap:anywhere}
+.cmp-person-region,.cmp-person-time{margin:0;color:#64756d;font-size:14px}
+.cmp-person-error{display:flex;gap:6px;align-items:flex-start;margin:0;color:#923f3f;font-size:14px;line-height:1.5}
+.cmp-person-error svg{flex:0 0 auto;margin-top:3px}
+.cmp-person-stats{display:flex;flex-wrap:wrap;gap:18px;margin:4px 0 0}
+.cmp-person-stats dt{color:#718079;font-size:12px}
+.cmp-person-stats dd{margin:0;color:#304045;font-size:18px;font-weight:700}
+
+.cmp-analysis{margin:8px 0 18px;padding:18px 20px;border:1px solid #dfe8e2;border-radius:8px;background:#f8fbf9}
+.cmp-analysis-note,.cmp-outdated-note,.cmp-evidence-note{display:flex;gap:8px;align-items:flex-start;margin:0 0 12px;color:#5f6f68;font-size:14px;line-height:1.55}
+.cmp-analysis-note svg,.cmp-outdated-note svg,.cmp-evidence-note svg{flex:0 0 auto;margin-top:3px}
+.cmp-outdated-note{color:#7b6231}
+.cmp-evidence-note{margin:12px 0 0;padding:10px 12px;border-radius:6px;background:#f5f6f5}
+.cmp-themes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cmp-theme{min-width:0;padding:14px 16px;border:1px solid #e2e9e3;border-radius:7px;background:white}
+.cmp-theme h4{margin:0 0 8px;color:#344744;font-size:16px}
+.cmp-insufficient{margin:0;color:#718079;font-size:14px;font-style:italic}
+.cmp-statements{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.cmp-statements li{display:grid;gap:5px;padding-top:10px;border-top:1px solid #edf1ee}
+.cmp-statements li:first-child{padding-top:0;border-top:0}
+.cmp-statements p{margin:0;color:#344744;font-size:15px;line-height:1.6}
+.cmp-statement-type{justify-self:start;border-radius:14px;padding:2px 9px;font-size:12px;font-weight:700}
+.cmp-statement-type.is-similarity{background:#edf4ef;color:#426b58}
+.cmp-statement-type.is-difference{background:#eef1f7;color:#44557a}
+.cmp-citations{display:flex;flex-wrap:wrap;align-items:center;gap:6px;color:#718079;font-size:13px}
+.cmp-citation{display:inline-flex;align-items:center;gap:4px;border:1px solid #cfe3d4;border-radius:12px;padding:2px 8px;color:var(--teal);font-size:12px;font-weight:650;text-decoration:none}
+.cmp-citation.is-b{border-color:#d3dbea;color:#44557a}
+a.cmp-citation:hover{text-decoration:underline}
+
+.cmp-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.cmp-column{display:grid;align-content:start;gap:10px;min-width:0;padding-inline-start:12px;border-inline-start:3px solid var(--teal)}
+.cmp-column.is-b{border-inline-start-color:#4a5f8a}
+.cmp-column-label{color:#304045;font-size:15px;font-weight:700;overflow-wrap:anywhere}
+.cmp-column-label span{color:#6c7a73;font-size:12px;letter-spacing:.6px;text-transform:uppercase;margin-inline-end:4px}
+.cmp-legal-summary{margin:0;color:#5f6f68;font-size:14px}
+.cmp-not-found{display:grid;gap:3px}
+.cmp-not-found b{color:#4f5f58}
+.cmp-not-found span{font-size:14px}
+.cmp-findings{margin-top:14px;padding:12px 14px;border:1px solid #e2e9e3;border-radius:7px;background:#f8fbf9}
+.cmp-sources{display:grid;gap:4px}
+.research-freshness{display:inline-flex;align-items:center;gap:4px;border-radius:16px;padding:4px 9px;font-size:13px;font-weight:650;background:#fbf6e9;color:#7b6231}
+
+@media(max-width:900px){
+  .cmp-themes{grid-template-columns:1fr}
+}
+@media(max-width:650px){
+  .cmp-inputs,.cmp-people,.cmp-columns{grid-template-columns:1fr}
+  .cmp-columns{gap:18px}
+  .cmp-analysis{padding:14px}
+  .cmp-person h3{font-size:20px}
+  .cmp-form-actions .btn{width:100%;justify-content:center}
+}

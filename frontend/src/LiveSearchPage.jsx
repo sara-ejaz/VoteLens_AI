@@ -37,17 +37,17 @@ export function HomeSearchBox() {
   </form>
 }
 
-function ResearchProgress() {
+export function ResearchProgress({ steps = progressSteps, title = 'Researching… usually 10–25 seconds' }) {
   const [elapsed, setElapsed] = useState(0)
   useEffect(() => {
     const started = Date.now()
     const timer = setInterval(() => setElapsed(Date.now() - started), 500)
     return () => clearInterval(timer)
   }, [])
-  const activeIndex = progressSteps.reduce((index, [at], position) => elapsed >= at ? position : index, 0)
+  const activeIndex = steps.reduce((index, [at], position) => elapsed >= at ? position : index, 0)
   return <div className="research-progress research-progress-steps" role="status" aria-live="polite">
-    <div className="research-progress-title"><span className="research-spinner"/><b>Researching… usually 10–25 seconds</b><span className="research-progress-time">{Math.floor(elapsed / 1000)}s</span></div>
-    <ol>{progressSteps.map(([, label], position) => <li key={label} className={position < activeIndex ? 'is-done' : position === activeIndex ? 'is-active' : ''}>
+    <div className="research-progress-title"><span className="research-spinner"/><b>{title}</b><span className="research-progress-time">{Math.floor(elapsed / 1000)}s</span></div>
+    <ol>{steps.map(([, label], position) => <li key={label} className={position < activeIndex ? 'is-done' : position === activeIndex ? 'is-active' : ''}>
       {position < activeIndex ? <CheckCircle2 size={15}/> : position === activeIndex ? <LoaderCircle size={15} className="spin"/> : <Circle size={15}/>}{label}
     </li>)}</ol>
   </div>

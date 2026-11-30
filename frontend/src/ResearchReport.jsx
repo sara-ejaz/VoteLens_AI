@@ -1,6 +1,6 @@
-import { AlertTriangle, ExternalLink, FileText, Landmark, ShieldCheck } from 'lucide-react'
+import { AlertTriangle, Clock, ExternalLink, FileText, Landmark, ShieldCheck } from 'lucide-react'
 
-const sections = [
+export const sections = [
   ['candidateIdentity', 'Candidate identity'],
   ['education', 'Education'],
   ['politicalHistory', 'Political history'],
@@ -20,7 +20,7 @@ const claimKinds = {
   documented_achievement: 'Documented achievement · not independently verified',
 }
 
-function safeSourceUrl(value) {
+export function safeSourceUrl(value) {
   try {
     const url = new URL(value)
     return url.protocol === 'https:' ? url.href : null
@@ -67,7 +67,15 @@ const legalStatusText = {
   'Unable to Verify': 'Current status unable to verify',
 }
 
-function ClaimCard({ claim, sectionKey, sourceType }) {
+// Shown only when the backend attached a freshness assessment (comparison reports).
+function FreshnessBadge({ freshness }) {
+  if (!freshness || freshness.status === 'recent') return null
+  if (freshness.status === 'undated') return <span className="research-freshness"><Clock size={12}/> Date unknown · may be outdated</span>
+  const basis = freshness.basis === 'statusAsOf' ? 'status as of' : freshness.basis === 'mentionedYear' ? 'source date unknown; refers to' : 'published'
+  return <span className="research-freshness"><Clock size={12}/> Possibly outdated · {basis} {freshness.date}</span>
+}
+
+export function ClaimCard({ claim, sectionKey, sourceType }) {
   const legalStatus = sectionKey === 'legalHistory' ? (claim.legalStatus || 'Unable to Verify') : null
   const kind = claimKinds[claim.kind] || claim.kind?.replaceAll('_', ' ')
   return <article className="research-claim-card">
@@ -76,6 +84,7 @@ function ClaimCard({ claim, sectionKey, sourceType }) {
         {legalStatusText[legalStatus] || <>Source-reported status · {legalStatus}</>}
       </span> : <span className="research-claim-kind">{kind || 'Source-linked claim'}</span>}
       <span className="research-not-verified">Not independently verified</span>
+      <FreshnessBadge freshness={claim.freshness}/>
     </div>
     {claim.caseTitle && <h4>{claim.caseTitle}</h4>}
     <p className="research-claim-text">{claim.text}</p>
@@ -86,10 +95,10 @@ function ClaimCard({ claim, sectionKey, sourceType }) {
   </article>
 }
 
-function SourcesList({ sources = [] }) {
+export function SourcesList({ sources = [], summaryId = 'research-sources', title = 'All retrieved sources' }) {
   if (!sources.length) return null
   return <details className="research-sources-list">
-    <summary id="research-sources"><FileText size={16}/> All retrieved sources ({sources.length})</summary>
+    <summary id={summaryId}><FileText size={16}/> {title} ({sources.length})</summary>
     <ul>{sources.map((source) => {
       const url = safeSourceUrl(source.url)
       return <li key={source.sourceId || source.url}>

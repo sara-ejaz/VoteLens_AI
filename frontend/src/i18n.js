@@ -77,6 +77,35 @@ Object.assign(ur,{
   'Pending':'زیرِ التوا','Dismissed':'خارج شدہ','Acquitted':'بری','Convicted':'مجرم قرار دیا گیا','Appealed':'اپیل شدہ','Allegation':'الزام'
 })
 
+// Compare politicians page
+Object.assign(ur,{
+  'Compare two politicians side by side':'دو سیاستدانوں کا ساتھ ساتھ موازنہ کریں','COMPARE POLITICIANS · PAKISTAN':'سیاستدانوں کا موازنہ · پاکستان','Compare two politicians side by side.':'دو سیاستدانوں کا ساتھ ساتھ موازنہ کریں۔',
+  'Each politician is researched independently from public sources. Findings are shown next to each other with their sources, plus an AI summary of documented similarities and differences.':'ہر سیاستدان کی تحقیق عوامی ذرائع سے الگ الگ کی جاتی ہے۔ نتائج ان کے ذرائع کے ساتھ ساتھ ساتھ دکھائے جاتے ہیں، اور دستاویزی مماثلتوں اور فرق کا اے آئی خلاصہ بھی۔',
+  'No rankings, scores, winners or voting advice. AI-extracted claims are not independently verified.':'کوئی درجہ بندی، اسکور، فاتح یا ووٹ کا مشورہ نہیں۔ اے آئی سے نکالے گئے دعوے آزادانہ طور پر تصدیق شدہ نہیں۔',
+  'Politician A':'سیاستدان اے','Politician B':'سیاستدان بی','Full name':'پورا نام','Enter full name':'پورا نام درج کریں','Province (optional)':'صوبہ (اختیاری)',
+  'Comparing…':'موازنہ جاری ہے…','A comparison runs two separate research requests.':'ایک موازنہ دو الگ تحقیقی درخواستیں چلاتا ہے۔',
+  'Enter two politicians':'دو سیاستدانوں کے نام درج کریں','Use full names. Adding a province helps when names are common. Results are generated live and kept for about 15 minutes.':'پورے نام استعمال کریں۔ عام ناموں کی صورت میں صوبہ شامل کرنا مددگار ہے۔ نتائج براہِ راست تیار ہوتے ہیں اور تقریباً 15 منٹ محفوظ رہتے ہیں۔',
+  'Researching both politicians… usually 15–40 seconds':'دونوں سیاستدانوں کی تحقیق جاری ہے… عموماً 15 سے 40 سیکنڈ',
+  'Searching public sources for both politicians separately':'دونوں سیاستدانوں کے لیے عوامی ذرائع الگ الگ تلاش کیے جا رہے ہیں','Extracting source-linked claims for each politician':'ہر سیاستدان کے لیے ماخذ سے منسلک دعوے نکالے جا رہے ہیں','Comparing documented findings and linking every statement to its sources':'دستاویزی نتائج کا موازنہ اور ہر بیان کو اس کے ذرائع سے جوڑا جا رہا ہے',
+  'SIDE-BY-SIDE · SOURCE-LINKED':'ساتھ ساتھ · ماخذ سے منسلک','Both politicians researched':'دونوں سیاستدانوں کی تحقیق مکمل','Incomplete comparison':'نامکمل موازنہ',
+  'This is not a complete comparison.':'یہ مکمل موازنہ نہیں ہے۔','Only the findings that were retrieved are shown. Missing findings are not evidence that something does not exist.':'صرف حاصل شدہ نتائج دکھائے گئے ہیں۔ غیر موجود نتائج اس بات کا ثبوت نہیں کہ کوئی چیز موجود نہیں۔',
+  'Research completed':'تحقیق مکمل','No usable sources found':'قابلِ استعمال ذرائع نہیں ملے','Extraction unavailable':'استخراج دستیاب نہیں','Research failed':'تحقیق ناکام','Searched across Pakistan':'پورے پاکستان میں تلاش کی گئی','Official':'سرکاری','Claims':'دعوے',
+  'Evidence-based comparison':'شواہد پر مبنی موازنہ','AI-generated · not independently verified':'اے آئی سے تیار کردہ · آزادانہ طور پر تصدیق شدہ نہیں',
+  'Each statement must cite findings for both politicians. Statements without that support, and any ranking or verdict language, are removed automatically. This is not a judgment of who is better.':'ہر بیان کو دونوں سیاستدانوں کے نتائج کا حوالہ دینا ضروری ہے۔ بغیر حوالے کے بیانات اور درجہ بندی یا فیصلہ کن زبان خودبخود ہٹا دی جاتی ہے۔ یہ اس کا فیصلہ نہیں کہ کون بہتر ہے۔',
+  'Comparison analysis not available':'موازنہ کا تجزیہ دستیاب نہیں','Background and qualifications':'پس منظر اور قابلیت','Political experience':'سیاسی تجربہ','Documented achievements':'دستاویزی کامیابیاں','Publicly stated promises':'عوامی طور پر کیے گئے وعدے','Issue focus':'مسائل پر توجہ','Legal and asset information':'قانونی اور اثاثہ جاتی معلومات',
+  'Insufficient evidence for a source-supported comparison.':'ماخذ پر مبنی موازنے کے لیے ناکافی شواہد۔','Similarity':'مماثلت','Difference':'فرق','Sources:':'ذرائع:',
+  'Identity':'شناخت','Political History':'سیاسی تاریخ','Achievements':'کامیابیاں','Legal History':'قانونی تاریخ','Issue Focus':'مسائل پر توجہ',
+  'Information not found':'معلومات نہیں ملیں','No legal record in retrieved sources does not mean no cases exist.':'حاصل شدہ ذرائع میں قانونی ریکارڈ نہ ہونے کا مطلب یہ نہیں کہ کوئی مقدمہ موجود نہیں۔','A missing asset declaration does not mean zero assets.':'اثاثوں کا گوشوارہ نہ ملنے کا مطلب صفر اثاثے نہیں۔',
+  'Research unavailable for this politician, so no findings are shown.':'اس سیاستدان کی تحقیق دستیاب نہیں، اس لیے کوئی نتائج نہیں دکھائے گئے۔',
+  'Statuses are what each source reported at its date. Allegations, investigations and charges are not convictions, and cases may since have been appealed, overturned or dismissed.':'حیثیت وہی ہے جو ہر ماخذ نے اپنی تاریخ پر بتائی۔ الزامات، تحقیقات اور فردِ جرم سزا نہیں ہیں، اور مقدمات کے خلاف بعد میں اپیل ہو سکتی ہے یا وہ کالعدم یا خارج ہو سکتے ہیں۔',
+  'Date unknown · may be outdated':'تاریخ نامعلوم · پرانی ہو سکتی ہے',
+  'VoteLens AI does not rank politicians, declare a winner or recommend whom to vote for. Check every finding against its original source.':'ووٹ لینس اے آئی سیاستدانوں کی درجہ بندی نہیں کرتا، کسی کو فاتح قرار نہیں دیتا اور نہ ہی ووٹ کا مشورہ دیتا ہے۔ ہر نتیجے کو اس کے اصل ماخذ سے جانچیں۔',
+  'Side-by-side comparison':'ساتھ ساتھ موازنہ','Neutrality':'غیر جانبداری',
+  'VoteLens AI does not score or rank candidates, declares no winner in comparisons, and never recommends how to vote.':'ووٹ لینس اے آئی امیدواروں کو اسکور یا درجہ نہیں دیتا، موازنے میں کسی کو فاتح قرار نہیں دیتا اور کبھی ووٹ کا مشورہ نہیں دیتا۔',
+  'Enter a name for Politician A.':'سیاستدان اے کا نام درج کریں۔','Enter a name for Politician B.':'سیاستدان بی کا نام درج کریں۔','Each name must contain at least 2 characters.':'ہر نام میں کم از کم 2 حروف ہونے چاہییں۔',
+  'Politician A and Politician B appear to be the same person. Enter two different politicians.':'سیاستدان اے اور سیاستدان بی ایک ہی شخص معلوم ہوتے ہیں۔ دو مختلف سیاستدان درج کریں۔',
+})
+
 const dynamic = [
   [/^(\d+) matching demo profiles$/,(_,n)=>`${n} مماثل نمونہ پروفائل`],
   [/^Updated (.+)$/,(_,date)=>`تازہ کاری ${date}`],
