@@ -36,7 +36,7 @@ It never ranks candidates and never recommends how to vote.
 | Staged progress indicator during research | ✅ Working |
 | English / Urdu interface (RTL) | 🟡 Interface text only; research results stay in English |
 | Rate limiting on the research endpoint | ✅ Working |
-| Persistent storage, accounts, side-by-side comparison | ❌ Not implemented (out of scope) |
+| Persistent storage, accounts, side-by-side comparison | ✅ Working |
 | Photo-based identification | ❌ Intentionally not offered (privacy) |
 
 ## Technology stack
